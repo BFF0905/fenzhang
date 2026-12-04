@@ -464,7 +464,7 @@ function renderGroup() {
   return `<header class="top"><button class="icon-btn" data-act="back" aria-label="返回">‹</button>
       <h1>${esc(g.name)}<small>${g.members.length} 人 · 共花 ${money(spent, g.cur)} · ${g.cur}${g.archived ? ' · 已封存（唯讀）' : ''}${g.sync || DB ? ` · <span id="sync-badge">${syncText(g)}</span>` : ''}</small></h1></header>
     ${noMe}${body}
-    ${view.tab === 'ledger' && can(g, 'create') ? '<button class="fab" data-act="newExpense">＋ 記一筆</button>' : ''}
+    ${view.tab === 'ledger' && can(g, 'create') ? '<div class="fab-bar"><button class="btn primary" data-act="newExpense">＋ 記一筆</button></div>' : ''}
     <nav class="tabs"><div class="tabs-in">${tabs.map((t) => `<button class="tab" data-act="tab" data-tab="${t[0]}" ${view.tab === t[0] ? 'aria-current="page"' : ''}><b>${t[2]}</b>${t[1]}</button>`).join('')}</div></nav>`;
 }
 
