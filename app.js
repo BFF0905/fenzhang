@@ -512,7 +512,7 @@ function tabLedger(g, net) {
 
 function tabSettle(g, net) {
   const max = Math.max(1, ...Object.values(net).map(Math.abs));
-  const bars = g.members.map((m) => { const v = net[m.id] || 0; const w = Math.round((Math.abs(v) / max) * 50); return `<div class="bal"><span class="nmx">${esc(m.name)}</span><div class="track"><div class="fill ${v >= 0 ? 'pos' : 'neg'}" style="width:${w}%"></div></div><span class="v num ${v > 0 ? 'get' : v < 0 ? 'owe' : 'mute'}">${v === 0 ? '0' : money(v, g.cur, { plus: true, noSymbol: true })}</span></div>`; }).join('');
+  const bars = g.members.map((m) => { const v = net[m.id] || 0; const w = Math.round((Math.abs(v) / max) * 50); return `<div class="bal"><span class="nmx">${esc(m.name)}</span><div class="track"><div class="fill ${v >= 0 ? 'pos' : 'neg'}" style="width:${w}%"></div></div><span class="v num ${v > 0 ? 'owe' : v < 0 ? 'get' : 'mute'}">${v === 0 ? '0' : money(v, g.cur, { plus: true, noSymbol: true })}</span></div>`; }).join('');
   const tr = minTransfers(net);
   const tickets = tr.map((t) => `<div class="ticket"><div class="main"><div class="small mute">應轉帳</div><div><span class="who">${esc(nm(g, t.from))}</span><span class="arrow">轉帳給</span><span class="who">${esc(nm(g, t.to))}</span></div><div style="margin-top:8px"><button class="btn sm" data-act="ticketDetail" data-from="${t.from}" data-to="${t.to}" data-amt="${t.amt}">查看明細</button></div></div>
     <div class="stub"><div class="amount num">${money(t.amt, g.cur)}</div>${can(g, 'create') ? `<button class="btn sm primary" data-act="markPaid" data-from="${t.from}" data-to="${t.to}" data-amt="${t.amt}">標記已還款</button>` : ''}</div></div>`).join('');
@@ -530,7 +530,7 @@ function referenced(g, id) {
 }
 
 function syncCard(g) {
-  if (g.sync) return `<div class="sec-title">雲端同步</div><div class="card"><div class="small mute">邀請碼（傳給家人，他們在首頁按「加入群組」貼上）</div><div class="row" style="flex-wrap:nowrap;margin-top:6px"><code class="num grow" style="font-size:20px;font-weight:700;overflow-wrap:anywhere">${esc(g.id)}</code><button class="btn sm" data-act="copyCode">複製</button></div><p class="small mute" style="margin:10px 0 0">已開啟：加入的人可直接新增與修改帳目，會自動同步。收據照片只存在拍照的那支手機。</p></div>`;
+  if (g.sync) return `<div class="sec-title">雲端同步</div><div class="card"><div class="small mute">邀請碼（傳給家人，他們在首頁按「加入群組」貼上）</div><div class="row" style="flex-wrap:nowrap;margin-top:6px"><code class="num grow" style="font-size:20px;font-weight:700;overflow-wrap:anywhere">${esc(g.id)}</code><button class="btn sm" data-act="copyCode">複製</button></div><p class="small mute" style="margin:10px 0 0">已開啟：加入的人可直接新增與修改帳目，會自動同步。</p></div>`;
   if (!DB) return '<div class="sec-title">雲端同步</div><div class="card"><p class="small mute" style="margin:0 0 10px">登入後才能與家人自動同步。</p><button class="btn primary" style="width:100%" data-act="authOpen">登入／註冊</button></div>';
   return `<div class="sec-title">雲端同步</div><div class="card"><p class="small mute" style="margin:0 0 10px">開啟後，家人可用邀請碼加入，直接新增帳目並自動同步。</p>${isAdmin(g) ? '<button class="btn primary" style="width:100%" data-act="enableSync">開啟雲端同步</button>' : '<div class="small mute">只有管理員能開啟。</div>'}</div>`;
 }
@@ -702,7 +702,6 @@ function renderForm(g) {
       <div id="sec-hint">${secHint(g)}</div>
       <div class="field"><label for="f-date">日期時間</label><input id="f-date" type="datetime-local" data-f="date" value="${esc(f.date)}"></div>
       <div class="field"><label for="f-note">備註</label><input id="f-note" type="text" data-f="note" placeholder="選填" value="${esc(f.note)}"></div>
-      <div class="field"><label for="f-photo">收據照片</label><input id="f-photo" type="file" accept="image/*"><div id="photo-prev" class="small mute">${f.photoBlob ? '已選擇新照片' : f.hadPhoto && !f.removePhoto ? '已有照片（重新選擇可更換）' : ''}</div></div>
     </div><div class="sheet-foot"><div class="calc-bar" id="calc-bar" hidden><button class="btn" data-act="calcKey" data-k="+" aria-label="加">＋</button><button class="btn" data-act="calcKey" data-k="-" aria-label="減">－</button><button class="btn" data-act="calcKey" data-k="×" aria-label="乘">×</button><button class="btn" data-act="calcKey" data-k="÷" aria-label="除">÷</button><button class="btn primary" data-act="calcKey" data-k="=" aria-label="計算">＝</button></div><button class="btn primary" data-act="saveExpense">儲存</button></div></div>`;
 }
 function refreshForm(parts) {
@@ -751,7 +750,7 @@ function renderJoin(head) {
 }
 function renderTDetail(g, head) {
   const { from, to, amt } = sheet;
-  const line = (id, p, o) => { const n = p - o; return `<div class="small"><b>${esc(nm(g, id))}</b>：付 ${money(p, g.cur)} · 分攤 ${money(o, g.cur)} → <span class="${n > 0 ? 'get' : n < 0 ? 'owe' : ''}">淨 ${money(n, g.cur, { plus: true })}</span></div>`; };
+  const line = (id, p, o) => { const n = p - o; return `<div class="small"><b>${esc(nm(g, id))}</b>：付 ${money(p, g.cur)} · 分攤 ${money(o, g.cur)} → <span class="${n > 0 ? 'c-red' : n < 0 ? 'c-grn' : ''}">${n > 0 ? '要收到' : n < 0 ? '需支付' : '已結清'}${n === 0 ? '' : money(Math.abs(n), g.cur)}</span></div>`; };
   const items = [];
   const list = g.ledger.filter((e) => !e.deleted).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   for (const e of list) {
