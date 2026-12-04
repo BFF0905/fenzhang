@@ -695,6 +695,7 @@ function renderForm(g) {
   return `<div class="sheet-in"><div class="sheet-head"><button class="icon-btn" data-act="closeSheet" aria-label="關閉">✕</button><h2>${f.id ? '編輯帳目' : '記一筆'}</h2></div>
     <div class="stack">
       <div id="sec-amount">${secAmount(g)}</div>
+      <div class="calc-bar" id="calc-bar" hidden><button class="btn" data-act="calcKey" data-k="+" aria-label="加">＋</button><button class="btn" data-act="calcKey" data-k="-" aria-label="減">－</button><button class="btn" data-act="calcKey" data-k="×" aria-label="乘">×</button><button class="btn" data-act="calcKey" data-k="÷" aria-label="除">÷</button><button class="btn primary" data-act="calcKey" data-k="=" aria-label="計算">＝</button></div>
       <div class="field"><label for="f-title">項目</label><input id="f-title" type="text" data-f="title" placeholder="例如：居酒屋晚餐" value="${esc(f.title)}" maxlength="40"></div>
       <div id="sec-cat">${secCat()}</div>
       <div class="card"><div class="lbl" style="margin-bottom:8px">誰付的</div><div id="sec-pay">${secPay(g)}</div></div>
@@ -702,7 +703,7 @@ function renderForm(g) {
       <div id="sec-hint">${secHint(g)}</div>
       <div class="field"><label for="f-date">日期時間</label><input id="f-date" type="datetime-local" data-f="date" value="${esc(f.date)}"></div>
       <div class="field"><label for="f-note">備註</label><input id="f-note" type="text" data-f="note" placeholder="選填" value="${esc(f.note)}"></div>
-    </div><div class="sheet-foot"><div class="calc-bar" id="calc-bar" hidden><button class="btn" data-act="calcKey" data-k="+" aria-label="加">＋</button><button class="btn" data-act="calcKey" data-k="-" aria-label="減">－</button><button class="btn" data-act="calcKey" data-k="×" aria-label="乘">×</button><button class="btn" data-act="calcKey" data-k="÷" aria-label="除">÷</button><button class="btn primary" data-act="calcKey" data-k="=" aria-label="計算">＝</button></div><button class="btn primary" data-act="saveExpense">儲存</button></div></div>`;
+    </div><div class="sheet-foot"><button class="btn primary" data-act="saveExpense">儲存</button></div></div>`;
 }
 function refreshForm(parts) {
   const g = cg();
